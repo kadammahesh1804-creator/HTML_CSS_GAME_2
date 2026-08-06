@@ -1,0 +1,194 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+}
+#playArea{
+    width: 800px;
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: auto;
+}
+form{
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+#area1{
+    width: 900px;
+    height: 450px;
+    background-color: black;
+    position: relative;
+    overflow:hidden;
+    border-radius: 20px; 
+}
+.balloon{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    position:absolute;
+}
+input{
+    display: none;
+}
+#area2{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 340px;
+    background-color: rgb(114, 34, 34);
+    color: beige;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    border-radius: 2%;
+    display: none;
+}
+#area2 h1{
+    font-size: 52px;
+}
+#area2 p{
+    font-size: 32px;
+    background-color: whitesmoke ;
+    color: brown;
+    border-radius: 10px ;
+    padding: 10px;
+}
+#area2 #restartBtn{
+    width: 120px;
+    height: 40px;
+    background-color: rgb(196, 185, 185);
+    color: black;
+    border-radius: 10px;
+    font-size: 18px;
+    border: none;
+}
+
+.baloon{
+    width:100px;
+    height:100px;
+    background:red;
+    border-radius:50%;
+    display:inline-block;
+    cursor:pointer;
+}
+.balloon1{
+    top:30px;
+    left:40px;
+    animation: float1 2.5s infinite alternate ease-in-out;
+}
+
+.balloon2{
+    top:180px;
+    left:150px;
+    animation: float2 3.2s infinite alternate ease-in-out .5s;
+}
+
+.balloon3{
+    top:100px;
+    left:300px;
+    animation: float3 2.8s infinite alternate ease-in-out .1s;
+}
+
+.balloon4{
+    top:220px;
+    left:500px;
+    animation: float4 3.8s infinite alternate ease-in-out .8s;
+}
+
+.balloon5{
+    top:220px;
+    left:500px;
+    animation: float5 4.8s infinite alternate ease-in-out .2s;
+}
+
+@keyframes float1 {
+    0%{
+        transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    100%{
+        transform: translateY(240px) translateX(420px) rotate(8deg);
+    }
+}
+
+/* Balloon 2 */
+@keyframes float2 {
+    0%{
+        transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    100%{
+        transform: translateY(230px) translateX(225px) rotate(-10deg);
+    }
+}
+
+/* Balloon 3 */
+@keyframes float3 {
+    0%{
+        transform: translateY(0) translateX(0) scale(1);
+    }
+    100%{
+        transform: translateY(130px) translateX(330px) scale(1.08);
+    }
+}
+
+/* Balloon 4 */
+@keyframes float4 {
+    0%{
+        transform: translateY(0) translateX(0) rotate(-5deg);
+    }
+    100%{
+        transform: translateY(150px) translateX(115px) rotate(12deg);
+    }
+}
+
+@keyframes float5 {
+    0%{
+        transform: translateY(0) translateX(0) rotate(-5deg);
+    }
+    100%{
+        transform: translateY(200px) translateX(315px) rotate(12deg);
+    }
+}
+
+#b1:checked + .balloon1{
+    display: none;
+    transition: ease-out;
+}
+#b2:checked + .balloon2{
+    display: none;
+    transition: ease-out;
+}
+#b3:checked + .balloon3{
+    display: none;
+    transition: ease-out;
+}
+#b4:checked + .balloon4{
+    display: none;
+    transition: ease-out;
+}
+#b5:checked + .balloon5{
+    display: none;
+    transition: ease-out;
+}
+
+#playArea:has(#b1:checked):has(#b2:checked):has(#b3:checked):has(#b4:checked):has(#b5:checked)
+#area2{
+    display: flex;
+}
